@@ -1,0 +1,223 @@
+/* Generali e Schede */
+"app.name" = "Snipper";
+"language.system" = "Sistema";
+
+"tab.clipboard" = "Appunti";
+"tab.emoji" = "Emoji";
+"tab.kaomoji" = "Kaomoji";
+"tab.symbols" = "Simboli";
+
+/* Barra superiore e Azioni */
+"action.snip_area" = "Cattura area negli appunti";
+"action.settings" = "Impostazioni";
+"action.close" = "Chiudi (Esc)";
+"action.clear_search" = "Cancella ricerca";
+"action.clear_all" = "Cancella tutto";
+"action.clear_all.help" = "Elimina tutti gli elementi non fissati";
+"action.paste" = "Incolla";
+"action.paste_plain_text" = "Incolla come testo semplice";
+"action.pin" = "Fissa";
+"action.unpin" = "Rimuovi fissaggio";
+"action.delete" = "Elimina";
+"action.enable" = "Abilita";
+"action.cancel" = "Annulla";
+"action.back" = "Indietro";
+
+/* Scheda Appunti e Card */
+"clipboard.title" = "Appunti";
+"clipboard.paused_badge" = "In pausa";
+"clipboard.search_placeholder" = "Cerca negli appunti...";
+"clipboard.empty.title" = "Niente qui";
+"clipboard.empty.subtitle" = "Copia qualcosa o fai uno screenshot per iniziare a usare la cronologia.";
+"clipboard.search_empty.title" = "Nessun risultato";
+"clipboard.search_empty.subtitle" = "Prova a cercare un'altra parola chiave.";
+"clipboard.image_unavailable" = "Immagine non disponibile";
+
+"item.empty" = "(Vuoto)";
+"item.image" = "Immagine";
+"item.file" = "File";
+"item.more_files_format" = "%@ e altri %d";
+
+/* Toast e Banner Accessibilità */
+"toast.copied" = "Copiato negli appunti";
+"toast.copied_plain" = "Copiato come testo semplice";
+"toast.copied_value_format" = "Copiato: %@";
+"toast.snip_saved" = "Screenshot salvato negli appunti";
+"accessibility.banner" = "Abilita Accessibilità per incollare subito e catturare ⌘⇧4";
+
+/* Picker */
+"emoji.search_placeholder" = "Cerca emoji...";
+"emoji.recents" = "Usate di recente";
+"emoji.empty" = "Nessuna emoji trovata";
+
+"kaomoji.search_placeholder" = "Cerca kaomoji...";
+"kaomoji.empty" = "Nessun kaomoji trovato";
+
+"symbols.search_placeholder" = "Cerca simboli...";
+"symbols.empty" = "Nessun simbolo trovato";
+
+/* Barra dei menu */
+"menu.open_format" = "Apri Appunti (%@)";
+"menu.snip_format" = "Cattura area negli appunti (%@)";
+"menu.history_active" = "Cronologia appunti attiva";
+"menu.capture_cmd_shift_4" = "Cattura ⌘⇧4 negli appunti";
+"menu.clear_unpinned" = "Cancella elementi non fissati";
+"menu.settings" = "Impostazioni...";
+"menu.quit" = "Esci da Snipper";
+
+/* Impostazioni */
+"settings.title" = "Impostazioni";
+"settings.section.general" = "Generali";
+"settings.history_active" = "Cronologia appunti attiva";
+"settings.history_active.help" = "Quando è attiva, tutto ciò che copi viene salvato localmente.";
+"settings.language" = "Lingua";
+"settings.history_limit" = "Limite cronologia";
+"settings.keep_on_restart" = "Mantieni al riavvio";
+
+"settings.section.screenshots" = "Screenshot";
+"settings.capture_cmd_shift_4" = "Cattura ⌘⇧4 negli appunti";
+"settings.capture_cmd_shift_4.active" = "Intercetta ⌘⇧4 direttamente negli appunti (nessun file sul Desktop)";
+"settings.capture_cmd_shift_4.needs_accessibility" = "Richiede il permesso Accessibilità per intercettare ⌘⇧4";
+"settings.capture_cmd_shift_4.disabled" = "Comportamento standard di macOS ⌘⇧4 attivo";
+"settings.snip_shortcut" = "Scorciatoia cattura dedicata";
+"settings.shortcut_disabled" = "Disattivata";
+
+"settings.section.shortcuts" = "Scorciatoie";
+"settings.open_shortcut" = "Scorciatoia apertura appunti";
+
+"settings.section.autopaste" = "Incolla automatico e Permessi";
+"settings.auto_paste" = "Incolla automaticamente";
+"settings.accessibility.granted" = "Permesso Accessibilità attivo";
+"settings.accessibility.missing" = "Richiede Accessibilità per ⌘V automatico e ⌘⇧4";
+"settings.accessibility.open" = "Apri Accessibilità";
+"settings.accessibility.recheck" = "Ricontrolla";
+
+"settings.clear_everything" = "Cancella tutta la cronologia (inclusi fissati)";
+"settings.clear_everything.confirm_title" = "Cancellare tutta la cronologia, inclusi gli elementi fissati?";
+"settings.clear_everything.confirm_action" = "Cancella tutto";
+"settings.keyboard_hint" = "Tastiera: ↑ ↓ seleziona • Invio incolla • ⇧Invio testo semplice • ⌘P fissa • ⌘⌫ elimina • ⌘1–⌘9 rapido";
+
+/* Categorie e Nomi Picker */
+"picker.emoji.smileys" = "Faccine ed emozioni";
+"picker.emoji.gestures" = "Gesti e persone";
+"picker.emoji.hearts" = "Cuori e simboli";
+"picker.emoji.nature" = "Animali e natura";
+"picker.emoji.food" = "Cibo e bevande";
+"picker.emoji.objects" = "Lavoro e tech";
+
+"picker.kaomoji.classics" = "Classici";
+"picker.kaomoji.happy" = "Felici";
+"picker.kaomoji.love" = "Affetto e saluti";
+"picker.kaomoji.sad" = "Tristi e sorpresi";
+"picker.kaomoji.angry" = "Arrabbiati";
+
+"picker.kaomoji.shrug" = "Spallucce";
+"picker.kaomoji.tableflip" = "Tavolo rovesciato";
+"picker.kaomoji.unflip" = "Rimetti il tavolo";
+"picker.kaomoji.stare" = "Sguardo fisso";
+"picker.kaomoji.lenny" = "Lenny";
+"picker.kaomoji.bear" = "Orsetto";
+"picker.kaomoji.flex" = "Forza";
+"picker.kaomoji.sunglasses" = "Occhiali da sole";
+"picker.kaomoji.happy" = "Felice";
+"picker.kaomoji.hug" = "Abbraccio";
+"picker.kaomoji.cheer" = "Evviva";
+"picker.kaomoji.cute" = "Carino";
+"picker.kaomoji.excited" = "Entusiasta";
+"picker.kaomoji.magic" = "Magia";
+"picker.kaomoji.starry" = "Stelle negli occhi";
+"picker.kaomoji.smile" = "Sorriso";
+"picker.kaomoji.joyful" = "Contento";
+"picker.kaomoji.hearts" = "Cuori";
+"picker.kaomoji.kiss" = "Bacio";
+"picker.kaomoji.sweet" = "Dolce";
+"picker.kaomoji.hi" = "Ciao";
+"picker.kaomoji.wave" = "Saluto";
+"picker.kaomoji.open_arms" = "Braccia aperte";
+"picker.kaomoji.shy" = "Timido";
+"picker.kaomoji.sad" = "Triste";
+"picker.kaomoji.crying" = "Pianto";
+"picker.kaomoji.disappointed" = "Deluso";
+"picker.kaomoji.surprised" = "Sorpreso";
+"picker.kaomoji.shocked" = "Scioccato";
+"picker.kaomoji.awkward" = "Imbarazzato";
+"picker.kaomoji.nervous" = "Sudore freddo";
+"picker.kaomoji.facepalm" = "Facepalm";
+"picker.kaomoji.furious" = "Furioso";
+"picker.kaomoji.annoyed" = "Irritato";
+"picker.kaomoji.fight" = "Pronto alla lotta";
+"picker.kaomoji.why" = "Perché?!";
+"picker.kaomoji.suspicious" = "Sospettoso";
+
+"picker.symbol.punctuation" = "Punteggiatura generale";
+"picker.symbol.currency" = "Valute";
+"picker.symbol.math" = "Matematica";
+"picker.symbol.arrows" = "Frecce";
+"picker.symbol.mac" = "Tasti Mac e UI";
+
+"picker.symbol.em_dash" = "Trattino lungo";
+"picker.symbol.en_dash" = "Trattino medio";
+"picker.symbol.ellipsis" = "Puntini di sospensione";
+"picker.symbol.guillemet_left" = "Virgolette basse aperte";
+"picker.symbol.guillemet_right" = "Virgolette basse chiuse";
+"picker.symbol.quote_left" = "Virgolette alte aperte";
+"picker.symbol.quote_right" = "Virgolette alte chiuse";
+"picker.symbol.bullet" = "Punto elenco";
+"picker.symbol.middot" = "Punto centrale";
+"picker.symbol.section" = "Sezione";
+"picker.symbol.pilcrow" = "Paragrafo";
+"picker.symbol.copyright" = "Copyright";
+"picker.symbol.registered" = "Marchio registrato";
+"picker.symbol.trademark" = "Trademark";
+"picker.symbol.degree" = "Gradi";
+"picker.symbol.permille" = "Per mille";
+"picker.symbol.euro" = "Euro";
+"picker.symbol.dollar" = "Dollaro";
+"picker.symbol.pound" = "Sterlina";
+"picker.symbol.yen" = "Yen";
+"picker.symbol.cent" = "Centesimo";
+"picker.symbol.chf" = "Franco svizzero";
+"picker.symbol.rupee" = "Rupia";
+"picker.symbol.won" = "Won";
+"picker.symbol.bitcoin" = "Bitcoin";
+"picker.symbol.plus_minus" = "Più o meno";
+"picker.symbol.multiply" = "Moltiplicazione";
+"picker.symbol.divide" = "Divisione";
+"picker.symbol.not_equal" = "Diverso da";
+"picker.symbol.approx" = "Circa uguale";
+"picker.symbol.less_equal" = "Minore o uguale";
+"picker.symbol.greater_equal" = "Maggiore o uguale";
+"picker.symbol.infinity" = "Infinito";
+"picker.symbol.sqrt" = "Radice quadrata";
+"picker.symbol.sum" = "Sommatoria";
+"picker.symbol.product" = "Produttoria";
+"picker.symbol.pi" = "Pi greco";
+"picker.symbol.delta" = "Delta";
+"picker.symbol.omega" = "Omega";
+"picker.symbol.micro" = "Micro";
+"picker.symbol.element_of" = "Appartiene";
+"picker.symbol.arrow_left" = "Freccia sinistra";
+"picker.symbol.arrow_right" = "Freccia destra";
+"picker.symbol.arrow_up" = "Freccia su";
+"picker.symbol.arrow_down" = "Freccia giù";
+"picker.symbol.arrow_left_right" = "Freccia bidirezionale";
+"picker.symbol.arrow_up_down" = "Freccia verticale";
+"picker.symbol.arrow_nw" = "Freccia alto sinistra";
+"picker.symbol.arrow_ne" = "Freccia alto destra";
+"picker.symbol.arrow_se" = "Freccia basso destra";
+"picker.symbol.arrow_sw" = "Freccia basso sinistra";
+"picker.symbol.return" = "Invio";
+"picker.symbol.implies" = "Implica destra";
+"picker.symbol.iff" = "Equivale";
+"picker.symbol.cmd" = "Command";
+"picker.symbol.option" = "Option / Alt";
+"picker.symbol.shift" = "Shift / Maiusc";
+"picker.symbol.ctrl" = "Control";
+"picker.symbol.esc" = "Esc";
+"picker.symbol.delete" = "Delete / Backspace";
+"picker.symbol.tab" = "Tab";
+"picker.symbol.capslock" = "Caps Lock";
+"picker.symbol.check" = "Spunta";
+"picker.symbol.cross" = "Croce";
+"picker.symbol.star_filled" = "Stella piena";
+"picker.symbol.star_outline" = "Stella vuota";

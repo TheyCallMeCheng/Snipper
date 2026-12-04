@@ -1,0 +1,223 @@
+/* General & Tabs */
+"app.name" = "Snipper";
+"language.system" = "System";
+
+"tab.clipboard" = "Clipboard";
+"tab.emoji" = "Emoji";
+"tab.kaomoji" = "Kaomoji";
+"tab.symbols" = "Symbols";
+
+/* Top Bar & Actions */
+"action.snip_area" = "Snip area to clipboard";
+"action.settings" = "Settings";
+"action.close" = "Close (Esc)";
+"action.clear_search" = "Clear search";
+"action.clear_all" = "Clear all";
+"action.clear_all.help" = "Delete all unpinned items";
+"action.paste" = "Paste";
+"action.paste_plain_text" = "Paste as plain text";
+"action.pin" = "Pin";
+"action.unpin" = "Unpin";
+"action.delete" = "Delete";
+"action.enable" = "Enable";
+"action.cancel" = "Cancel";
+"action.back" = "Back";
+
+/* Clipboard Tab & Cards */
+"clipboard.title" = "Clipboard";
+"clipboard.paused_badge" = "Paused";
+"clipboard.search_placeholder" = "Search clipboard...";
+"clipboard.empty.title" = "Nothing here";
+"clipboard.empty.subtitle" = "Copy something or take a snip to start using clipboard history.";
+"clipboard.search_empty.title" = "No results";
+"clipboard.search_empty.subtitle" = "Try searching with a different keyword.";
+"clipboard.image_unavailable" = "Image unavailable";
+
+"item.empty" = "(Empty)";
+"item.image" = "Image";
+"item.file" = "File";
+"item.more_files_format" = "%@ and %d more";
+
+/* Toast & Accessibility Banner */
+"toast.copied" = "Copied to clipboard";
+"toast.copied_plain" = "Copied as plain text";
+"toast.copied_value_format" = "Copied: %@";
+"toast.snip_saved" = "Screenshot saved to clipboard";
+"accessibility.banner" = "Enable Accessibility to paste & capture ⌘⇧4 automatically";
+
+/* Pickers */
+"emoji.search_placeholder" = "Search emoji...";
+"emoji.recents" = "Recently used";
+"emoji.empty" = "No emoji found";
+
+"kaomoji.search_placeholder" = "Search kaomoji...";
+"kaomoji.empty" = "No kaomoji found";
+
+"symbols.search_placeholder" = "Search symbols...";
+"symbols.empty" = "No symbols found";
+
+/* Menu Bar */
+"menu.open_format" = "Open Clipboard (%@)";
+"menu.snip_format" = "Snip Area to Clipboard (%@)";
+"menu.history_active" = "Clipboard History Active";
+"menu.capture_cmd_shift_4" = "Capture ⌘⇧4 to Clipboard";
+"menu.clear_unpinned" = "Clear Unpinned Items";
+"menu.settings" = "Settings...";
+"menu.quit" = "Quit Snipper";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.section.general" = "General";
+"settings.history_active" = "Clipboard history active";
+"settings.history_active.help" = "When enabled, everything you copy is stored locally.";
+"settings.language" = "Language";
+"settings.history_limit" = "History limit";
+"settings.keep_on_restart" = "Keep history on restart";
+
+"settings.section.screenshots" = "Screenshots";
+"settings.capture_cmd_shift_4" = "Capture ⌘⇧4 to clipboard";
+"settings.capture_cmd_shift_4.active" = "Intercepting ⌘⇧4 directly to clipboard (no Desktop files)";
+"settings.capture_cmd_shift_4.needs_accessibility" = "Requires Accessibility permission to intercept ⌘⇧4";
+"settings.capture_cmd_shift_4.disabled" = "macOS default ⌘⇧4 behavior is active";
+"settings.snip_shortcut" = "Dedicated snip shortcut";
+"settings.shortcut_disabled" = "Disabled";
+
+"settings.section.shortcuts" = "Shortcuts";
+"settings.open_shortcut" = "Open clipboard shortcut";
+
+"settings.section.autopaste" = "Auto-Paste & Permissions";
+"settings.auto_paste" = "Auto-paste on selection";
+"settings.accessibility.granted" = "Accessibility permission active";
+"settings.accessibility.missing" = "Requires Accessibility for auto ⌘V & ⌘⇧4";
+"settings.accessibility.open" = "Open Accessibility";
+"settings.accessibility.recheck" = "Recheck";
+
+"settings.clear_everything" = "Clear all history (including pinned)";
+"settings.clear_everything.confirm_title" = "Clear all clipboard history, including pinned items?";
+"settings.clear_everything.confirm_action" = "Clear everything";
+"settings.keyboard_hint" = "Keyboard: ↑ ↓ select • Enter paste • ⇧Enter plain text • ⌘P pin • ⌘⌫ delete • ⌘1–⌘9 quick paste";
+
+/* Picker Categories & Labels */
+"picker.emoji.smileys" = "Smileys & Emotion";
+"picker.emoji.gestures" = "Gestures & People";
+"picker.emoji.hearts" = "Hearts & Symbols";
+"picker.emoji.nature" = "Animals & Nature";
+"picker.emoji.food" = "Food & Drink";
+"picker.emoji.objects" = "Work & Tech";
+
+"picker.kaomoji.classics" = "Classics";
+"picker.kaomoji.happy" = "Happy";
+"picker.kaomoji.love" = "Affection & Greetings";
+"picker.kaomoji.sad" = "Sad & Surprised";
+"picker.kaomoji.angry" = "Angry";
+
+"picker.kaomoji.shrug" = "Shrug";
+"picker.kaomoji.tableflip" = "Table flip";
+"picker.kaomoji.unflip" = "Put table back";
+"picker.kaomoji.stare" = "Disapproval stare";
+"picker.kaomoji.lenny" = "Lenny face";
+"picker.kaomoji.bear" = "Bear";
+"picker.kaomoji.flex" = "Strong";
+"picker.kaomoji.sunglasses" = "Deal with it";
+"picker.kaomoji.happy" = "Happy";
+"picker.kaomoji.hug" = "Hug";
+"picker.kaomoji.cheer" = "Cheer";
+"picker.kaomoji.cute" = "Cute";
+"picker.kaomoji.excited" = "Excited";
+"picker.kaomoji.magic" = "Sparkle";
+"picker.kaomoji.starry" = "Starry eyes";
+"picker.kaomoji.smile" = "Smile";
+"picker.kaomoji.joyful" = "Content";
+"picker.kaomoji.hearts" = "Heart eyes";
+"picker.kaomoji.kiss" = "Kiss";
+"picker.kaomoji.sweet" = "Sweet";
+"picker.kaomoji.hi" = "Hi";
+"picker.kaomoji.wave" = "Wave";
+"picker.kaomoji.open_arms" = "Open arms";
+"picker.kaomoji.shy" = "Shy";
+"picker.kaomoji.sad" = "Sad";
+"picker.kaomoji.crying" = "Crying";
+"picker.kaomoji.disappointed" = "Disappointed";
+"picker.kaomoji.surprised" = "Surprised";
+"picker.kaomoji.shocked" = "Shocked";
+"picker.kaomoji.awkward" = "Awkward";
+"picker.kaomoji.nervous" = "Cold sweat";
+"picker.kaomoji.facepalm" = "Facepalm";
+"picker.kaomoji.furious" = "Furious";
+"picker.kaomoji.annoyed" = "Annoyed";
+"picker.kaomoji.fight" = "Ready to fight";
+"picker.kaomoji.why" = "Why?!";
+"picker.kaomoji.suspicious" = "Suspicious";
+
+"picker.symbol.punctuation" = "General Punctuation";
+"picker.symbol.currency" = "Currency";
+"picker.symbol.math" = "Math";
+"picker.symbol.arrows" = "Arrows";
+"picker.symbol.mac" = "Mac Keys & UI";
+
+"picker.symbol.em_dash" = "Em dash";
+"picker.symbol.en_dash" = "En dash";
+"picker.symbol.ellipsis" = "Ellipsis";
+"picker.symbol.guillemet_left" = "Left guillemet";
+"picker.symbol.guillemet_right" = "Right guillemet";
+"picker.symbol.quote_left" = "Left double quote";
+"picker.symbol.quote_right" = "Right double quote";
+"picker.symbol.bullet" = "Bullet";
+"picker.symbol.middot" = "Middle dot";
+"picker.symbol.section" = "Section sign";
+"picker.symbol.pilcrow" = "Pilcrow";
+"picker.symbol.copyright" = "Copyright";
+"picker.symbol.registered" = "Registered trademark";
+"picker.symbol.trademark" = "Trademark";
+"picker.symbol.degree" = "Degree";
+"picker.symbol.permille" = "Per mille";
+"picker.symbol.euro" = "Euro";
+"picker.symbol.dollar" = "Dollar";
+"picker.symbol.pound" = "Pound";
+"picker.symbol.yen" = "Yen";
+"picker.symbol.cent" = "Cent";
+"picker.symbol.chf" = "Swiss Franc";
+"picker.symbol.rupee" = "Rupee";
+"picker.symbol.won" = "Won";
+"picker.symbol.bitcoin" = "Bitcoin";
+"picker.symbol.plus_minus" = "Plus-minus";
+"picker.symbol.multiply" = "Multiply";
+"picker.symbol.divide" = "Divide";
+"picker.symbol.not_equal" = "Not equal";
+"picker.symbol.approx" = "Approximately equal";
+"picker.symbol.less_equal" = "Less than or equal";
+"picker.symbol.greater_equal" = "Greater than or equal";
+"picker.symbol.infinity" = "Infinity";
+"picker.symbol.sqrt" = "Square root";
+"picker.symbol.sum" = "Summation";
+"picker.symbol.product" = "Product";
+"picker.symbol.pi" = "Pi";
+"picker.symbol.delta" = "Delta";
+"picker.symbol.omega" = "Omega";
+"picker.symbol.micro" = "Micro";
+"picker.symbol.element_of" = "Element of";
+"picker.symbol.arrow_left" = "Left arrow";
+"picker.symbol.arrow_right" = "Right arrow";
+"picker.symbol.arrow_up" = "Up arrow";
+"picker.symbol.arrow_down" = "Down arrow";
+"picker.symbol.arrow_left_right" = "Left-right arrow";
+"picker.symbol.arrow_up_down" = "Up-down arrow";
+"picker.symbol.arrow_nw" = "Up-left arrow";
+"picker.symbol.arrow_ne" = "Up-right arrow";
+"picker.symbol.arrow_se" = "Down-right arrow";
+"picker.symbol.arrow_sw" = "Down-left arrow";
+"picker.symbol.return" = "Return arrow";
+"picker.symbol.implies" = "Rightwards double arrow";
+"picker.symbol.iff" = "Left-right double arrow";
+"picker.symbol.cmd" = "Command";
+"picker.symbol.option" = "Option / Alt";
+"picker.symbol.shift" = "Shift";
+"picker.symbol.ctrl" = "Control";
+"picker.symbol.esc" = "Escape";
+"picker.symbol.delete" = "Delete / Backspace";
+"picker.symbol.tab" = "Tab";
+"picker.symbol.capslock" = "Caps Lock";
+"picker.symbol.check" = "Checkmark";
+"picker.symbol.cross" = "Cross mark";
+"picker.symbol.star_filled" = "Filled star";
+"picker.symbol.star_outline" = "Outline star";
