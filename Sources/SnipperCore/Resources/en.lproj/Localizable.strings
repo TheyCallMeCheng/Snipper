@@ -43,7 +43,7 @@
 "toast.copied_plain" = "Copied as plain text";
 "toast.copied_value_format" = "Copied: %@";
 "toast.snip_saved" = "Screenshot saved to clipboard";
-"accessibility.banner" = "Enable Accessibility to paste & capture ⌘⇧4 automatically";
+"accessibility.banner" = "Enable Accessibility for fn, auto-paste & ⌘⇧4";
 
 /* Pickers */
 "emoji.search_placeholder" = "Search emoji...";
@@ -59,6 +59,7 @@
 /* Menu Bar */
 "menu.open_format" = "Open Clipboard (%@)";
 "menu.snip_format" = "Snip Area to Clipboard (%@)";
+"menu.snip_plain" = "Snip Area to Clipboard";
 "menu.history_active" = "Clipboard History Active";
 "menu.capture_cmd_shift_4" = "Capture ⌘⇧4 to Clipboard";
 "menu.clear_unpinned" = "Clear Unpinned Items";
@@ -81,16 +82,17 @@
 "settings.capture_cmd_shift_4.active" = "Intercepting ⌘⇧4 directly to clipboard (no Desktop files)";
 "settings.capture_cmd_shift_4.needs_accessibility" = "Requires Accessibility permission to intercept ⌘⇧4";
 "settings.capture_cmd_shift_4.disabled" = "macOS default ⌘⇧4 behavior is active";
-"settings.snip_shortcut" = "Dedicated snip shortcut";
-"settings.shortcut_disabled" = "Disabled";
 
 "settings.section.shortcuts" = "Shortcuts";
 "settings.open_shortcut" = "Open clipboard shortcut";
+"settings.fn_active" = "Press fn (🌐) alone to open Snipper";
+"settings.fn_needs_accessibility" = "Requires Accessibility permission to detect fn";
+"settings.fn_tip" = "Tip: In System Settings → Keyboard, set 'Press 🌐 key to' → 'Do Nothing' to avoid macOS's default emoji popup.";
 
 "settings.section.autopaste" = "Auto-Paste & Permissions";
 "settings.auto_paste" = "Auto-paste on selection";
 "settings.accessibility.granted" = "Accessibility permission active";
-"settings.accessibility.missing" = "Requires Accessibility for auto ⌘V & ⌘⇧4";
+"settings.accessibility.missing" = "Requires Accessibility for fn, auto ⌘V & ⌘⇧4";
 "settings.accessibility.open" = "Open Accessibility";
 "settings.accessibility.recheck" = "Recheck";
 

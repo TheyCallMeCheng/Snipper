@@ -45,7 +45,7 @@ struct MainPanelView: View {
     @ObservedObject var store: ClipboardStore
     @ObservedObject var settings: AppSettings
     @ObservedObject var recents: RecentPickerStore
-    @ObservedObject var screenshotInterceptor: ScreenshotShortcutInterceptor
+    @ObservedObject var eventTapManager: EventTapManager
     @ObservedObject var updateService: UpdateService
     @ObservedObject var viewModel: PanelViewModel
 
@@ -69,7 +69,7 @@ struct MainPanelView: View {
                     SettingsView(
                         store: store,
                         settings: settings,
-                        screenshotInterceptor: screenshotInterceptor,
+                        eventTapManager: eventTapManager,
                         updateService: updateService,
                         viewModel: viewModel,
                         onBack: { viewModel.showSettings = false },
@@ -80,7 +80,7 @@ struct MainPanelView: View {
                     activeTabContent
                 }
 
-                if (settings.autoPasteEnabled || settings.interceptCmdShift4) &&
+                if (settings.autoPasteEnabled || settings.interceptCmdShift4 || settings.hotkeyPreset.usesEventTap) &&
                     !viewModel.isAccessibilityTrusted &&
                     !viewModel.dismissedAccessibilityBanner &&
                     !viewModel.showSettings {

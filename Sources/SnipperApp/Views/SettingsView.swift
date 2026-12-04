@@ -4,7 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var store: ClipboardStore
     @ObservedObject var settings: AppSettings
-    @ObservedObject var screenshotInterceptor: ScreenshotShortcutInterceptor
+    @ObservedObject var eventTapManager: EventTapManager
     @ObservedObject var updateService: UpdateService
     @ObservedObject var viewModel: PanelViewModel
 
@@ -111,24 +111,6 @@ struct SettingsView: View {
                                 .font(.system(size: 11))
                                 .foregroundStyle(.secondary)
                         }
-
-                        Divider().opacity(0.4)
-
-                        HStack {
-                            Text(L10n.string("settings.snip_shortcut", language: lang))
-                                .font(.system(size: 12.5, weight: .medium))
-                            Spacer()
-                            Picker("", selection: $settings.snipHotkeyPreset) {
-                                ForEach(SnipHotkeyPreset.allCases) { preset in
-                                    Text(preset.displayTitle(language: lang)).tag(preset)
-                                }
-                            }
-                            .labelsHidden()
-                            .frame(width: 120)
-                            .onChange(of: settings.snipHotkeyPreset) { _, _ in
-                                onShortcutsChanged()
-                            }
-                        }
                     }
 
                     sectionLabel(L10n.string("settings.section.shortcuts", language: lang))
@@ -147,6 +129,27 @@ struct SettingsView: View {
                             .onChange(of: settings.hotkeyPreset) { _, _ in
                                 onShortcutsChanged()
                             }
+                        }
+
+                        if settings.hotkeyPreset.usesEventTap {
+                            HStack(spacing: 6) {
+                                Circle()
+                                    .fill(eventTapManager.isActive ? Color.green : Color.orange)
+                                    .frame(width: 7, height: 7)
+
+                                Text(
+                                    L10n.string(
+                                        eventTapManager.isActive ? "settings.fn_active" : "settings.fn_needs_accessibility",
+                                        language: lang
+                                    )
+                                )
+                                .font(.system(size: 11))
+                                .foregroundStyle(.secondary)
+                            }
+
+                            Text(L10n.string("settings.fn_tip", language: lang))
+                                .font(.system(size: 10.5))
+                                .foregroundStyle(.tertiary)
                         }
                     }
 
@@ -331,14 +334,14 @@ struct SettingsView: View {
         if !settings.interceptCmdShift4 {
             return .secondary
         }
-        return screenshotInterceptor.isActive ? .green : .orange
+        return eventTapManager.isActive ? .green : .orange
     }
 
     private var cmdShift4StatusText: String {
         if !settings.interceptCmdShift4 {
             return L10n.string("settings.capture_cmd_shift_4.disabled", language: lang)
         }
-        if screenshotInterceptor.isActive {
+        if eventTapManager.isActive {
             return L10n.string("settings.capture_cmd_shift_4.active", language: lang)
         }
         return L10n.string("settings.capture_cmd_shift_4.needs_accessibility", language: lang)

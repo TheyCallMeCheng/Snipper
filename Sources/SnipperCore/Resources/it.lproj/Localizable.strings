@@ -43,7 +43,7 @@
 "toast.copied_plain" = "Copiato come testo semplice";
 "toast.copied_value_format" = "Copiato: %@";
 "toast.snip_saved" = "Screenshot salvato negli appunti";
-"accessibility.banner" = "Abilita Accessibilità per incollare subito e catturare ⌘⇧4";
+"accessibility.banner" = "Abilita Accessibilità per fn, incolla auto e ⌘⇧4";
 
 /* Picker */
 "emoji.search_placeholder" = "Cerca emoji...";
@@ -59,6 +59,7 @@
 /* Barra dei menu */
 "menu.open_format" = "Apri Appunti (%@)";
 "menu.snip_format" = "Cattura area negli appunti (%@)";
+"menu.snip_plain" = "Cattura area negli appunti";
 "menu.history_active" = "Cronologia appunti attiva";
 "menu.capture_cmd_shift_4" = "Cattura ⌘⇧4 negli appunti";
 "menu.clear_unpinned" = "Cancella elementi non fissati";
@@ -81,16 +82,17 @@
 "settings.capture_cmd_shift_4.active" = "Intercetta ⌘⇧4 direttamente negli appunti (nessun file sul Desktop)";
 "settings.capture_cmd_shift_4.needs_accessibility" = "Richiede il permesso Accessibilità per intercettare ⌘⇧4";
 "settings.capture_cmd_shift_4.disabled" = "Comportamento standard di macOS ⌘⇧4 attivo";
-"settings.snip_shortcut" = "Scorciatoia cattura dedicata";
-"settings.shortcut_disabled" = "Disattivata";
 
 "settings.section.shortcuts" = "Scorciatoie";
 "settings.open_shortcut" = "Scorciatoia apertura appunti";
+"settings.fn_active" = "Premi fn (🌐) da solo per aprire Snipper";
+"settings.fn_needs_accessibility" = "Richiede il permesso Accessibilità per rilevare fn";
+"settings.fn_tip" = "Consiglio: in Impostazioni di Sistema → Tastiera, imposta 'Premi tasto 🌐 per' su 'Non fare nulla' per evitare il popup emoji di macOS.";
 
 "settings.section.autopaste" = "Incolla automatico e Permessi";
 "settings.auto_paste" = "Incolla automaticamente";
 "settings.accessibility.granted" = "Permesso Accessibilità attivo";
-"settings.accessibility.missing" = "Richiede Accessibilità per ⌘V automatico e ⌘⇧4";
+"settings.accessibility.missing" = "Richiede Accessibilità per fn, ⌘V auto e ⌘⇧4";
 "settings.accessibility.open" = "Apri Accessibilità";
 "settings.accessibility.recheck" = "Ricontrolla";
 

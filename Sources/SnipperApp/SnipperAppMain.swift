@@ -12,7 +12,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
     private var screenshotService: ScreenshotService!
     private var recents: RecentPickerStore!
     private var hotkeyManager: GlobalHotkeyManager!
-    private var screenshotInterceptor: ScreenshotShortcutInterceptor!
+    private var eventTapManager: EventTapManager!
     private var updateService: UpdateService!
     private var panelController: FloatingPanelController!
 
@@ -45,7 +45,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         monitor = PasteboardMonitor(store: store, settings: settings)
         recents = RecentPickerStore()
         hotkeyManager = GlobalHotkeyManager()
-        screenshotInterceptor = ScreenshotShortcutInterceptor()
+        eventTapManager = EventTapManager()
         updateService = UpdateService()
 
         panelController = FloatingPanelController(
@@ -54,24 +54,24 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
             monitor: monitor,
             pasteService: pasteService,
             recents: recents,
-            screenshotInterceptor: screenshotInterceptor,
+            eventTapManager: eventTapManager,
             updateService: updateService,
             onSnipArea: { [weak self] in
                 self?.triggerSnip()
             },
             onShortcutsChanged: { [weak self] in
                 self?.registerGlobalHotkeys()
-                self?.syncScreenshotInterceptor()
+                self?.syncEventTap()
             },
             onRecheckAccessibility: { [weak self] in
-                self?.syncScreenshotInterceptor()
+                self?.syncEventTap()
             }
         )
 
         setupStatusItem()
         observeSettings()
         registerGlobalHotkeys()
-        syncScreenshotInterceptor()
+        syncEventTap()
         monitor.start()
 
         if settings.checkUpdatesOnLaunch {
@@ -85,7 +85,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         monitor?.stop()
         hotkeyManager?.unregisterAll()
-        screenshotInterceptor?.stop()
+        eventTapManager?.stop()
     }
 
     private func setupStatusItem() {
@@ -176,15 +176,11 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
 
         openPanelMenuItem?.title = L10n.format("menu.open_format", language: lang, settings.hotkeyPreset.displayTitle)
 
-        let snipShortcutHint: String
-        if settings.interceptCmdShift4 && screenshotInterceptor.isActive {
-            snipShortcutHint = "⌘⇧4"
-        } else if settings.snipHotkeyPreset != .disabled {
-            snipShortcutHint = settings.snipHotkeyPreset.displayTitle(language: lang)
+        if settings.interceptCmdShift4 && eventTapManager.isActive {
+            snipAreaMenuItem?.title = L10n.format("menu.snip_format", language: lang, "⌘⇧4")
         } else {
-            snipShortcutHint = "⌘⇧4"
+            snipAreaMenuItem?.title = L10n.string("menu.snip_plain", language: lang)
         }
-        snipAreaMenuItem?.title = L10n.format("menu.snip_format", language: lang, snipShortcutHint)
 
         toggleRecordingMenuItem?.title = L10n.string("menu.history_active", language: lang)
         toggleRecordingMenuItem?.state = settings.isRecordingPaused ? .off : .on
@@ -213,13 +209,8 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         settings.$hotkeyPreset
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
-                self?.refreshMenuTitles()
-            }
-            .store(in: &cancellables)
-
-        settings.$snipHotkeyPreset
-            .receive(on: RunLoop.main)
-            .sink { [weak self] _ in
+                self?.registerGlobalHotkeys()
+                self?.syncEventTap()
                 self?.refreshMenuTitles()
             }
             .store(in: &cancellables)
@@ -227,7 +218,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         settings.$interceptCmdShift4
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
-                self?.syncScreenshotInterceptor()
+                self?.syncEventTap()
                 self?.refreshMenuTitles()
             }
             .store(in: &cancellables)
@@ -257,36 +248,30 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
 
     private func registerGlobalHotkeys() {
         let panelPreset = settings.hotkeyPreset
-        hotkeyManager.register(
-            action: .togglePanel,
-            keyCode: panelPreset.keyCode,
-            modifiers: panelPreset.carbonModifiers
-        ) { [weak self] in
-            self?.panelController.toggle()
-        }
-
-        let snipPreset = settings.snipHotkeyPreset
-        if let keyCode = snipPreset.keyCode, let modifiers = snipPreset.carbonModifiers {
+        if let keyCode = panelPreset.keyCode, let modifiers = panelPreset.carbonModifiers {
             hotkeyManager.register(
-                action: .snipArea,
+                action: .togglePanel,
                 keyCode: keyCode,
                 modifiers: modifiers
             ) { [weak self] in
-                self?.triggerSnip()
+                self?.panelController.toggle()
             }
         } else {
-            hotkeyManager.unregister(action: .snipArea)
+            hotkeyManager.unregisterAll()
         }
     }
 
-    private func syncScreenshotInterceptor() {
-        if settings.interceptCmdShift4 {
-            _ = screenshotInterceptor.start { [weak self] in
+    private func syncEventTap() {
+        _ = eventTapManager.configure(
+            interceptCmdShift4: settings.interceptCmdShift4,
+            interceptFnTap: settings.hotkeyPreset.usesEventTap,
+            onCmdShift4: { [weak self] in
                 self?.triggerSnip()
+            },
+            onFnTap: { [weak self] in
+                self?.panelController.toggle()
             }
-        } else {
-            screenshotInterceptor.stop()
-        }
+        )
         refreshMenuTitles()
     }
 

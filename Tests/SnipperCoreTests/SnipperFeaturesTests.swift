@@ -6,15 +6,16 @@ import SnipperCore
 @MainActor
 enum SnipperFeaturesTests {
     static let allTests: [(name: String, run: @MainActor () throws -> Void)] = [
-        ("SnipperFeaturesTests.defaultSettingsUseControlVAndCmdShift4", defaultSettingsUseControlVAndCmdShift4),
+        ("SnipperFeaturesTests.defaultSettingsUseFnAndCmdShift4", defaultSettingsUseFnAndCmdShift4),
         ("SnipperFeaturesTests.localizationSupportsEnglishAndItalian", localizationSupportsEnglishAndItalian),
         ("SnipperFeaturesTests.cmdShift4MatcherIsExact", cmdShift4MatcherIsExact),
+        ("SnipperFeaturesTests.fnTapDetectorWorks", fnTapDetectorWorks),
         ("SnipperFeaturesTests.versionComparisonWorks", versionComparisonWorks),
         ("SnipperFeaturesTests.gitHubReleaseJSONParsing", gitHubReleaseJSONParsing),
         ("SnipperFeaturesTests.checkUpdatesOnLaunchDefaultsTrue", checkUpdatesOnLaunchDefaultsTrue)
     ]
 
-    static func defaultSettingsUseControlVAndCmdShift4() throws {
+    static func defaultSettingsUseFnAndCmdShift4() throws {
         let suiteName = "SnipperFeaturesTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer {
@@ -22,9 +23,9 @@ enum SnipperFeaturesTests {
         }
 
         let settings = AppSettings(defaults: defaults)
-        try expect(settings.hotkeyPreset == .controlV, "Default hotkey must be Ctrl+V")
-        try expect(settings.hotkeyPreset.displayTitle == "⌃V", "Default hotkey display title must be ⌃V")
-        try expect(settings.snipHotkeyPreset == .controlShiftS, "Default secondary snip hotkey must be ⌃⇧S")
+        try expect(settings.hotkeyPreset == .fnTap, "Default hotkey must be fnTap")
+        try expect(settings.hotkeyPreset.displayTitle == "🌐 fn", "Default hotkey display title must be 🌐 fn")
+        try expect(settings.hotkeyPreset.usesEventTap == true, "fnTap must use EventTap")
         try expect(settings.interceptCmdShift4 == true, "Cmd+Shift+4 interception must be enabled by default")
         try expect(settings.language == .system, "Default language must be System")
     }
@@ -45,25 +46,46 @@ enum SnipperFeaturesTests {
         let keyS = Int64(kVK_ANSI_S)
 
         try expect(
-            ScreenshotShortcutInterceptor.isCmdShift4(keyCode: key4, flags: [.maskCommand, .maskShift]),
+            EventTapManager.isCmdShift4(keyCode: key4, flags: [.maskCommand, .maskShift]),
             "Exact Cmd+Shift+4 must match"
         )
         try expect(
-            !ScreenshotShortcutInterceptor.isCmdShift4(keyCode: key4, flags: [.maskCommand, .maskShift, .maskControl]),
+            !EventTapManager.isCmdShift4(keyCode: key4, flags: [.maskCommand, .maskShift, .maskControl]),
             "Cmd+Ctrl+Shift+4 must not be intercepted"
         )
         try expect(
-            !ScreenshotShortcutInterceptor.isCmdShift4(keyCode: key4, flags: [.maskCommand, .maskShift, .maskAlternate]),
+            !EventTapManager.isCmdShift4(keyCode: key4, flags: [.maskCommand, .maskShift, .maskAlternate]),
             "Cmd+Opt+Shift+4 must not be intercepted"
         )
         try expect(
-            !ScreenshotShortcutInterceptor.isCmdShift4(keyCode: key4, flags: [.maskCommand]),
+            !EventTapManager.isCmdShift4(keyCode: key4, flags: [.maskCommand]),
             "Cmd+4 must not match"
         )
         try expect(
-            !ScreenshotShortcutInterceptor.isCmdShift4(keyCode: keyS, flags: [.maskCommand, .maskShift]),
+            !EventTapManager.isCmdShift4(keyCode: keyS, flags: [.maskCommand, .maskShift]),
             "Cmd+Shift+S must not match Cmd+Shift+4"
         )
+    }
+
+    static func fnTapDetectorWorks() throws {
+        var detector = FnTapDetector(maxTapDuration: 0.45)
+
+        // Clean fn press and quick release triggers
+        try expect(!detector.handleFlagsChanged(flags: [.maskSecondaryFn], timestamp: 10.0), "Pressing fn down should not trigger immediately")
+        try expect(detector.handleFlagsChanged(flags: [], timestamp: 10.15), "Releasing fn quickly should trigger")
+
+        // Interrupted by another key (e.g., fn + Backspace)
+        try expect(!detector.handleFlagsChanged(flags: [.maskSecondaryFn], timestamp: 20.0), "Pressing fn down should not trigger")
+        detector.handleInterruptingEvent()
+        try expect(!detector.handleFlagsChanged(flags: [], timestamp: 20.12), "Interrupted fn press must not trigger")
+
+        // Held too long (> 0.45s)
+        try expect(!detector.handleFlagsChanged(flags: [.maskSecondaryFn], timestamp: 30.0), "Pressing fn down should not trigger")
+        try expect(!detector.handleFlagsChanged(flags: [], timestamp: 30.80), "Holding fn too long must not trigger")
+
+        // Combined with Command modifier
+        try expect(!detector.handleFlagsChanged(flags: [.maskSecondaryFn, .maskCommand], timestamp: 40.0), "fn+Cmd should not trigger")
+        try expect(!detector.handleFlagsChanged(flags: [], timestamp: 40.10), "Releasing after fn+Cmd should not trigger")
     }
 
     static func versionComparisonWorks() throws {

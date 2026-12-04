@@ -16,10 +16,10 @@
 
 ## Features
 
-- **Floating Popover Panel (`⌃V`)**: Lightweight frosted-glass popover positioned near your active text caret or mouse cursor.
-- **Screenshot to Clipboard (`⌘⇧4` / `⌃⇧S`)**:
-  - Optionally intercepts **`⌘⇧4`** so interactive screenshots go straight into your **clipboard & Snipper history** without cluttering your Desktop (toggleable in Settings).
-  - Includes a dedicated **`⌃⇧S`** shortcut and an in-panel **Snip** button using macOS's native `screencapture` tool.
+- **Floating Popover Panel (`🌐 fn`)**: Tap the **`fn` (`🌐`)** key to summon a lightweight frosted-glass popover near your active text caret or mouse cursor (customizable to `⌃V`, `⌥⌘V`, `⌃⌘V`, `⌃⇧V`, `⌥⇧V`).
+- **Screenshot to Clipboard (`⌘⇧4`)**:
+  - Intercepts **`⌘⇧4`** so interactive screenshots go straight into your **clipboard & Snipper history** without cluttering your Desktop (toggleable anytime in Settings or the menu bar).
+  - Also includes an in-panel **Snip** button using macOS's native `screencapture` tool.
 - **4 Built-in Tabs**:
   - **Clipboard**: Plain text, Rich Text (`RTF`/`HTML`), images (with thumbnails & resolution), and copied Finder files.
   - **Emoji**: Categorized grid with *Recently used* and bilingual search.
@@ -42,7 +42,7 @@
    ```bash
    xattr -cr /Applications/Snipper.app
    ```
-4. Launch **Snipper** from Applications — it appears in your menu bar (`⌃V` to open).
+4. Launch **Snipper** from Applications — it appears in your menu bar (tap **`🌐 fn`** to open).
 
 ---
 
@@ -50,9 +50,8 @@
 
 | Shortcut | Action |
 | :--- | :--- |
-| `⌃V` | Toggle Snipper floating panel (customizable: `⌥⌘V`, `⌃⌘V`, `⌃⇧V`, `⌥⇧V`) |
+| `🌐 fn` | Toggle Snipper floating panel (customizable: `⌃V`, `⌥⌘V`, `⌃⌘V`, `⌃⇧V`, `⌥⇧V`) |
 | `⌘⇧4` | Snip area directly to clipboard (when enabled & Accessibility is granted) |
-| `⌃⇧S` | Dedicated snip-to-clipboard shortcut (works even without Accessibility) |
 | `↑` / `↓` | Navigate clipboard items |
 | `Enter` / `Click` | Paste selected item |
 | `⇧Enter` / `⇧Click` | Paste as plain text |
@@ -90,11 +89,14 @@ Outputs `Snipper-1.0.0-arm64.dmg`, `Snipper-1.0.0-arm64.zip`, and `SHA256SUMS.tx
 
 ## Permissions (Accessibility)
 
-Snipper works out of the box for recording history, copying selections, and using `⌃V` / `⌃⇧S`.  
+Snipper works out of the box for recording history and copying selections.  
 Granting **Accessibility** permission (**System Settings → Privacy & Security → Accessibility**) unlocks:
-1. **Instant Auto-Paste (`⌘V`)** when clicking or pressing `Enter` on an item.
-2. **`⌘⇧4` Interception** to route screenshots directly to the clipboard instead of the Desktop.
-3. **Caret-Aware Positioning** near your active text cursor.
+1. **`🌐 fn` Tap Hotkey** to open Snipper with a single press of the `fn` key.
+2. **Instant Auto-Paste (`⌘V`)** when clicking or pressing `Enter` on an item.
+3. **`⌘⇧4` Interception** to route screenshots directly to the clipboard instead of the Desktop.
+4. **Caret-Aware Positioning** near your active text cursor.
+
+> **Tip for `🌐 fn`:** In **System Settings → Keyboard**, set **"Press 🌐 key to"** → **"Do Nothing"** so macOS doesn't open the system emoji picker when you tap `fn`.
 
 ---
 

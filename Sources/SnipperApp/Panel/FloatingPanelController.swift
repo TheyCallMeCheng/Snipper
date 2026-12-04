@@ -63,7 +63,7 @@ public final class FloatingPanelController {
     private let monitor: PasteboardMonitor
     private let pasteService: PasteService
     private let recents: RecentPickerStore
-    private let screenshotInterceptor: ScreenshotShortcutInterceptor
+    private let eventTapManager: EventTapManager
     private let updateService: UpdateService
     public let viewModel: PanelViewModel
     private let onSnipArea: () -> Void
@@ -85,7 +85,7 @@ public final class FloatingPanelController {
         monitor: PasteboardMonitor,
         pasteService: PasteService,
         recents: RecentPickerStore,
-        screenshotInterceptor: ScreenshotShortcutInterceptor,
+        eventTapManager: EventTapManager,
         updateService: UpdateService,
         onSnipArea: @escaping () -> Void,
         onShortcutsChanged: @escaping () -> Void,
@@ -96,7 +96,7 @@ public final class FloatingPanelController {
         self.monitor = monitor
         self.pasteService = pasteService
         self.recents = recents
-        self.screenshotInterceptor = screenshotInterceptor
+        self.eventTapManager = eventTapManager
         self.updateService = updateService
         self.viewModel = PanelViewModel()
         self.onSnipArea = onSnipArea
@@ -214,7 +214,7 @@ public final class FloatingPanelController {
             store: store,
             settings: settings,
             recents: recents,
-            screenshotInterceptor: screenshotInterceptor,
+            eventTapManager: eventTapManager,
             updateService: updateService,
             viewModel: viewModel,
             onPasteItem: { [weak self] item, plainTextOnly in

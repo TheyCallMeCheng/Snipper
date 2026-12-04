@@ -3,7 +3,6 @@ import Foundation
 
 public enum HotkeyAction: UInt32, CaseIterable, Sendable {
     case togglePanel = 1
-    case snipArea = 2
 }
 
 public final class GlobalHotkeyManager {
