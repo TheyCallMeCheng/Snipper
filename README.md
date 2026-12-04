@@ -36,7 +36,7 @@
 
 ## Download & Install
 
-1. Download **`Snipper-1.1.1-arm64.dmg`** (or `.zip`) from the [Latest Release](https://github.com/TheyCallMeCheng/Snipper/releases/latest).
+1. Download **`Snipper-1.1.2-arm64.dmg`** (or `.zip`) from the [Latest Release](https://github.com/TheyCallMeCheng/Snipper/releases/latest).
 2. Open the `.dmg` and drag **Snipper.app** into **Applications**.
 3. Because open-source builds are ad-hoc signed without a paid Apple Developer certificate, macOS Gatekeeper may show a warning on first launch. Run once in Terminal:
    ```bash
@@ -76,9 +76,9 @@ This compiles `Snipper` in release mode, packages `build/Snipper.app` with `AppI
 
 ### Package Distributable `.dmg` & `.zip`
 ```bash
-./Scripts/package_release.sh 1.1.1
+./Scripts/package_release.sh 1.1.2
 ```
-Outputs `Snipper-1.1.1-arm64.dmg`, `Snipper-1.1.1-arm64.zip`, and `SHA256SUMS.txt` into `build/release/`.
+Outputs `Snipper-1.1.2-arm64.dmg`, `Snipper-1.1.2-arm64.zip`, and `SHA256SUMS.txt` into `build/release/`.
 
 ### Run Unit Tests
 ```bash
