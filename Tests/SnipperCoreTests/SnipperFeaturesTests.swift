@@ -6,7 +6,7 @@ import SnipperCore
 @MainActor
 enum SnipperFeaturesTests {
     static let allTests: [(name: String, run: @MainActor () throws -> Void)] = [
-        ("SnipperFeaturesTests.defaultSettingsUseFnAndCmdShift4", defaultSettingsUseFnAndCmdShift4),
+        ("SnipperFeaturesTests.defaultSettingsUseControlVAndCmdShift4", defaultSettingsUseControlVAndCmdShift4),
         ("SnipperFeaturesTests.localizationSupportsEnglishAndItalian", localizationSupportsEnglishAndItalian),
         ("SnipperFeaturesTests.cmdShift4MatcherIsExact", cmdShift4MatcherIsExact),
         ("SnipperFeaturesTests.fnTapDetectorWorks", fnTapDetectorWorks),
@@ -15,7 +15,7 @@ enum SnipperFeaturesTests {
         ("SnipperFeaturesTests.checkUpdatesOnLaunchDefaultsTrue", checkUpdatesOnLaunchDefaultsTrue)
     ]
 
-    static func defaultSettingsUseFnAndCmdShift4() throws {
+    static func defaultSettingsUseControlVAndCmdShift4() throws {
         let suiteName = "SnipperFeaturesTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer {
@@ -23,9 +23,10 @@ enum SnipperFeaturesTests {
         }
 
         let settings = AppSettings(defaults: defaults)
-        try expect(settings.hotkeyPreset == .fnTap, "Default hotkey must be fnTap")
-        try expect(settings.hotkeyPreset.displayTitle == "🌐 fn", "Default hotkey display title must be 🌐 fn")
-        try expect(settings.hotkeyPreset.usesEventTap == true, "fnTap must use EventTap")
+        try expect(settings.hotkeyPreset == .controlV, "Default hotkey must be Ctrl+V")
+        try expect(settings.hotkeyPreset.displayTitle == "⌃V", "Default hotkey display title must be ⌃V")
+        try expect(settings.hotkeyPreset.usesEventTap == false, "controlV uses Carbon hotkey, not EventTap")
+        try expect(HotkeyPreset.fnTap.usesEventTap == true, "fnTap must use EventTap")
         try expect(settings.interceptCmdShift4 == true, "Cmd+Shift+4 interception must be enabled by default")
         try expect(settings.language == .system, "Default language must be System")
     }

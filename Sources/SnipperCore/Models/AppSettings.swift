@@ -3,8 +3,8 @@ import Combine
 import Foundation
 
 public enum HotkeyPreset: String, CaseIterable, Codable, Identifiable, Sendable {
-    case fnTap
     case controlV
+    case fnTap
     case optionCommandV
     case controlCommandV
     case controlShiftV
@@ -133,7 +133,7 @@ public final class AppSettings: ObservableObject {
            let parsed = HotkeyPreset(rawValue: rawPreset) {
             self.hotkeyPreset = parsed
         } else {
-            self.hotkeyPreset = .fnTap
+            self.hotkeyPreset = .controlV
         }
 
         if defaults.object(forKey: Keys.interceptCmdShift4) != nil {

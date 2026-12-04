@@ -16,7 +16,7 @@
 
 ## Features
 
-- **Floating Popover Panel (`🌐 fn`)**: Tap the **`fn` (`🌐`)** key to summon a lightweight frosted-glass popover near your active text caret or mouse cursor (customizable to `⌃V`, `⌥⌘V`, `⌃⌘V`, `⌃⇧V`, `⌥⇧V`).
+- **Floating Popover Panel (`⌃V`)**: Lightweight frosted-glass popover positioned near your active text caret or mouse cursor (customizable to `🌐 fn`, `⌥⌘V`, `⌃⌘V`, `⌃⇧V`, `⌥⇧V`).
 - **Screenshot to Clipboard (`⌘⇧4`)**:
   - Intercepts **`⌘⇧4`** so interactive screenshots go straight into your **clipboard & Snipper history** without cluttering your Desktop (toggleable anytime in Settings or the menu bar).
   - Also includes an in-panel **Snip** button using macOS's native `screencapture` tool.
@@ -36,13 +36,13 @@
 
 ## Download & Install
 
-1. Download **`Snipper-1.0.0-arm64.dmg`** (or `.zip`) from the [Latest Release](https://github.com/TheyCallMeCheng/Snipper/releases/latest).
+1. Download **`Snipper-1.1.0-arm64.dmg`** (or `.zip`) from the [Latest Release](https://github.com/TheyCallMeCheng/Snipper/releases/latest).
 2. Open the `.dmg` and drag **Snipper.app** into **Applications**.
 3. Because open-source builds are ad-hoc signed without a paid Apple Developer certificate, macOS Gatekeeper may show a warning on first launch. Run once in Terminal:
    ```bash
    xattr -cr /Applications/Snipper.app
    ```
-4. Launch **Snipper** from Applications — it appears in your menu bar (tap **`🌐 fn`** to open).
+4. Launch **Snipper** from Applications — it appears in your menu bar (`⌃V` to open).
 
 ---
 
@@ -50,7 +50,7 @@
 
 | Shortcut | Action |
 | :--- | :--- |
-| `🌐 fn` | Toggle Snipper floating panel (customizable: `⌃V`, `⌥⌘V`, `⌃⌘V`, `⌃⇧V`, `⌥⇧V`) |
+| `⌃V` | Toggle Snipper floating panel (customizable: `🌐 fn`, `⌥⌘V`, `⌃⌘V`, `⌃⇧V`, `⌥⇧V`) |
 | `⌘⇧4` | Snip area directly to clipboard (when enabled & Accessibility is granted) |
 | `↑` / `↓` | Navigate clipboard items |
 | `Enter` / `Click` | Paste selected item |
@@ -76,9 +76,9 @@ This compiles `Snipper` in release mode, packages `build/Snipper.app` with `AppI
 
 ### Package Distributable `.dmg` & `.zip`
 ```bash
-./Scripts/package_release.sh 1.0.0
+./Scripts/package_release.sh 1.1.0
 ```
-Outputs `Snipper-1.0.0-arm64.dmg`, `Snipper-1.0.0-arm64.zip`, and `SHA256SUMS.txt` into `build/release/`.
+Outputs `Snipper-1.1.0-arm64.dmg`, `Snipper-1.1.0-arm64.zip`, and `SHA256SUMS.txt` into `build/release/`.
 
 ### Run Unit Tests
 ```bash
@@ -89,14 +89,14 @@ Outputs `Snipper-1.0.0-arm64.dmg`, `Snipper-1.0.0-arm64.zip`, and `SHA256SUMS.tx
 
 ## Permissions (Accessibility)
 
-Snipper works out of the box for recording history and copying selections.  
+Snipper works out of the box for recording history, copying selections, and opening with `⌃V`.  
 Granting **Accessibility** permission (**System Settings → Privacy & Security → Accessibility**) unlocks:
-1. **`🌐 fn` Tap Hotkey** to open Snipper with a single press of the `fn` key.
-2. **Instant Auto-Paste (`⌘V`)** when clicking or pressing `Enter` on an item.
-3. **`⌘⇧4` Interception** to route screenshots directly to the clipboard instead of the Desktop.
+1. **Instant Auto-Paste (`⌘V`)** when clicking or pressing `Enter` on an item.
+2. **`⌘⇧4` Interception** to route screenshots directly to the clipboard instead of the Desktop.
+3. **`🌐 fn` Tap Hotkey** (optional preset in Settings) to open Snipper with a single press of `fn`.
 4. **Caret-Aware Positioning** near your active text cursor.
 
-> **Tip for `🌐 fn`:** In **System Settings → Keyboard**, set **"Press 🌐 key to"** → **"Do Nothing"** so macOS doesn't open the system emoji picker when you tap `fn`.
+> **Tip if using `🌐 fn`:** In **System Settings → Keyboard**, set **"Press 🌐 key to"** → **"Do Nothing"** so macOS doesn't open the system emoji picker when you tap `fn`.
 
 ---
 
