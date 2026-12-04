@@ -261,6 +261,7 @@ public final class UpdateService: ObservableObject {
 
             let scriptURL = workDir.appendingPathComponent("apply_update.sh")
             let pid = ProcessInfo.processInfo.processIdentifier
+            let bundleID = Bundle.main.bundleIdentifier ?? "com.snipper.app"
             let scriptContent = """
             #!/usr/bin/env bash
             set -euo pipefail
@@ -271,6 +272,9 @@ public final class UpdateService: ObservableObject {
             rm -rf \(shellQuoted(currentAppURL.path))
             /usr/bin/ditto \(shellQuoted(extractedAppURL.path)) \(shellQuoted(currentAppURL.path))
             /usr/bin/xattr -cr \(shellQuoted(currentAppURL.path)) || true
+            if /usr/bin/codesign -dvv \(shellQuoted(currentAppURL.path)) 2>&1 | /usr/bin/grep -q "Signature=adhoc"; then
+                /usr/bin/tccutil reset Accessibility \(shellQuoted(bundleID)) || true
+            fi
             /usr/bin/open \(shellQuoted(currentAppURL.path))
             rm -rf \(shellQuoted(workDir.path))
             """

@@ -170,8 +170,9 @@ cat > "$CONTENTS_DIR/Info.plist" <<PLIST
 </plist>
 PLIST
 
-echo "Signing $APP_BUNDLE..."
-codesign --force --deep --sign - "$APP_BUNDLE"
+CODESIGN_IDENTITY="${CODESIGN_IDENTITY:--}"
+echo "Signing $APP_BUNDLE (identity: $CODESIGN_IDENTITY)..."
+codesign --force --deep --sign "$CODESIGN_IDENTITY" "$APP_BUNDLE"
 codesign --verify --deep --strict "$APP_BUNDLE"
 
 echo "Built $APP_BUNDLE successfully."
