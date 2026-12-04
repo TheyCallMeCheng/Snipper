@@ -136,16 +136,17 @@ struct ClipboardCardView: View {
     }
 
     private var actionColumn: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 4) {
             Button(action: onTogglePin) {
                 Image(systemName: item.isPinned ? "pin.fill" : "pin")
-                    .font(.system(size: 11.5))
+                    .font(.system(size: 12))
                     .foregroundStyle(item.isPinned ? Color.accentColor : Color.secondary)
-                    .frame(width: 22, height: 22)
+                    .frame(width: 26, height: 26)
                     .background(
-                        RoundedRectangle(cornerRadius: 5, style: .continuous)
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
                             .fill(item.isPinned ? Color.accentColor.opacity(0.14) : Color.primary.opacity(isHovered ? 0.06 : 0))
                     )
+                    .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
             }
             .buttonStyle(.plain)
             .opacity(item.isPinned || isHovered || isSelected ? 1 : 0.4)
@@ -169,17 +170,18 @@ struct ClipboardCardView: View {
                 }
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.system(size: 11.5, weight: .semibold))
+                    .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 22, height: 22)
+                    .frame(width: 26, height: 26)
                     .background(
-                        RoundedRectangle(cornerRadius: 5, style: .continuous)
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
                             .fill(Color.primary.opacity(isHovered ? 0.06 : 0))
                     )
+                    .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
             }
             .menuStyle(.borderlessButton)
             .menuIndicator(.hidden)
-            .frame(width: 22, height: 22)
+            .frame(width: 26, height: 26)
             .opacity(isHovered || isSelected ? 1 : 0.45)
         }
     }

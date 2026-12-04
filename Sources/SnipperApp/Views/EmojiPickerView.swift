@@ -69,6 +69,7 @@ struct EmojiPickerView: View {
                             RoundedRectangle(cornerRadius: 7, style: .continuous)
                                 .fill(Color.primary.opacity(0.04))
                         )
+                        .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }

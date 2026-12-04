@@ -23,6 +23,8 @@ struct PanelSearchField: View {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
+                        .frame(width: 22, height: 22)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .help(clearHelp)
@@ -55,6 +57,8 @@ struct MainPanelView: View {
     let onClose: () -> Void
     let onShortcutsChanged: () -> Void
     let onRecheckAccessibility: () -> Void
+
+    @State private var hoveredTopBarID: String?
 
     private var lang: AppLanguage { settings.language }
 
@@ -135,11 +139,17 @@ struct MainPanelView: View {
 
                 Button(action: onSnipArea) {
                     Image(systemName: "viewfinder")
-                        .font(.system(size: 13.5, weight: .medium))
+                        .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(.secondary)
-                        .frame(width: 28, height: 28)
+                        .frame(width: 32, height: 32)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(hoveredTopBarID == "snip" ? Color.primary.opacity(0.07) : Color.clear)
+                        )
+                        .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .onHover { hoveredTopBarID = $0 ? "snip" : (hoveredTopBarID == "snip" ? nil : hoveredTopBarID) }
                 .help(L10n.string("action.snip_area", language: lang))
 
                 Button {
@@ -148,32 +158,44 @@ struct MainPanelView: View {
                     viewModel.showSettings.toggle()
                 } label: {
                     Image(systemName: "gearshape")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(viewModel.showSettings ? Color.accentColor : Color.secondary)
-                        .frame(width: 28, height: 28)
+                        .frame(width: 32, height: 32)
                         .background(
-                            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                .fill(viewModel.showSettings ? Color.accentColor.opacity(0.14) : Color.clear)
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(
+                                    viewModel.showSettings
+                                    ? Color.accentColor.opacity(0.14)
+                                    : (hoveredTopBarID == "settings" ? Color.primary.opacity(0.07) : Color.clear)
+                                )
                         )
                         .overlay(alignment: .topTrailing) {
                             if updateService.availableRelease != nil {
                                 Circle()
                                     .fill(Color.accentColor)
                                     .frame(width: 6, height: 6)
-                                    .offset(x: -4, y: 4)
+                                    .offset(x: -5, y: 5)
                             }
                         }
+                        .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .onHover { hoveredTopBarID = $0 ? "settings" : (hoveredTopBarID == "settings" ? nil : hoveredTopBarID) }
                 .help(L10n.string("action.settings", language: lang))
 
                 Button(action: onClose) {
                     Image(systemName: "xmark")
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.system(size: 12.5, weight: .semibold))
                         .foregroundStyle(.secondary)
-                        .frame(width: 28, height: 28)
+                        .frame(width: 32, height: 32)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(hoveredTopBarID == "close" ? Color.primary.opacity(0.07) : Color.clear)
+                        )
+                        .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .onHover { hoveredTopBarID = $0 ? "close" : (hoveredTopBarID == "close" ? nil : hoveredTopBarID) }
                 .help(L10n.string("action.close", language: lang))
             }
             .padding(.horizontal, 10)
@@ -183,6 +205,9 @@ struct MainPanelView: View {
 
     private func tabButton(for tab: PanelTab) -> some View {
         let isSelected = !viewModel.showSettings && viewModel.activeTab == tab
+        let hoverKey = "tab.\(tab.rawValue)"
+        let isHovered = hoveredTopBarID == hoverKey
+
         return Button {
             viewModel.showSettings = false
             viewModel.activeTab = tab
@@ -193,34 +218,40 @@ struct MainPanelView: View {
                 switch tab {
                 case .clipboard:
                     Image(systemName: "list.clipboard")
-                        .font(.system(size: 13.5, weight: .medium))
+                        .font(.system(size: 14.5, weight: .medium))
                 case .emoji:
                     Image(systemName: "face.smiling")
-                        .font(.system(size: 13.5, weight: .medium))
+                        .font(.system(size: 14.5, weight: .medium))
                 case .kaomoji:
                     Text(";)")
-                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
                 case .symbols:
                     Text("Ω")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 15, weight: .semibold))
                 }
             }
             .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
-            .frame(width: 34, height: 28)
+            .frame(width: 40, height: 32)
             .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(isSelected ? Color.accentColor.opacity(0.15) : Color.clear)
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(
+                        isSelected
+                        ? Color.accentColor.opacity(0.15)
+                        : (isHovered ? Color.primary.opacity(0.07) : Color.clear)
+                    )
             )
             .overlay(alignment: .bottom) {
                 if isSelected {
                     Capsule()
                         .fill(Color.accentColor)
-                        .frame(width: 16, height: 2.5)
-                        .offset(y: -1)
+                        .frame(width: 18, height: 2.5)
+                        .offset(y: -1.5)
                 }
             }
+            .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
         .buttonStyle(.plain)
+        .onHover { hoveredTopBarID = $0 ? hoverKey : (hoveredTopBarID == hoverKey ? nil : hoveredTopBarID) }
         .help(tab.title(language: lang))
     }
 
@@ -284,6 +315,8 @@ struct MainPanelView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(.secondary)
+                    .frame(width: 22, height: 22)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }
