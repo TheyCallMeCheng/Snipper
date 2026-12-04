@@ -179,7 +179,6 @@ struct SettingsView: View {
                         if !viewModel.isAccessibilityTrusted {
                             HStack(spacing: 8) {
                                 Button(L10n.string("settings.accessibility.open", language: lang)) {
-                                    _ = PasteService.isAccessibilityTrusted(prompt: true)
                                     PasteService.openAccessibilitySettings()
                                 }
                                 .buttonStyle(.borderedProminent)
@@ -192,6 +191,10 @@ struct SettingsView: View {
                                 .buttonStyle(.bordered)
                                 .controlSize(.small)
                             }
+
+                            Text(L10n.string("settings.accessibility.readd_hint", language: lang))
+                                .font(.system(size: 10.5))
+                                .foregroundStyle(.tertiary)
                         }
                     }
 

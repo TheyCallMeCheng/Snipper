@@ -105,6 +105,18 @@ struct MainPanelView: View {
                 .strokeBorder(Color.primary.opacity(0.14), lineWidth: 1)
         )
         .animation(.easeInOut(duration: 0.16), value: viewModel.toastMessage)
+        .task(id: viewModel.isAccessibilityTrusted) {
+            guard !viewModel.isAccessibilityTrusted else { return }
+            while !Task.isCancelled && !viewModel.isAccessibilityTrusted {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                guard !Task.isCancelled else { break }
+                if PasteService.isAccessibilityTrusted() {
+                    viewModel.refreshAccessibilityStatus()
+                    onRecheckAccessibility()
+                    break
+                }
+            }
+        }
     }
 
     private var topBar: some View {
@@ -253,12 +265,12 @@ struct MainPanelView: View {
             Text(L10n.string("accessibility.banner", language: lang))
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
-                .lineLimit(1)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
 
-            Spacer()
+            Spacer(minLength: 4)
 
             Button(L10n.string("action.enable", language: lang)) {
-                _ = PasteService.isAccessibilityTrusted(prompt: true)
                 PasteService.openAccessibilitySettings()
                 viewModel.refreshAccessibilityStatus()
                 onRecheckAccessibility()

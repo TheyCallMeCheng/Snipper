@@ -19,7 +19,7 @@
 "action.pin" = "Pin";
 "action.unpin" = "Unpin";
 "action.delete" = "Delete";
-"action.enable" = "Enable";
+"action.enable" = "Open";
 "action.cancel" = "Cancel";
 "action.back" = "Back";
 
@@ -43,7 +43,7 @@
 "toast.copied_plain" = "Copied as plain text";
 "toast.copied_value_format" = "Copied: %@";
 "toast.snip_saved" = "Screenshot saved to clipboard";
-"accessibility.banner" = "Enable Accessibility for fn, auto-paste & ⌘⇧4";
+"accessibility.banner" = "Accessibility needed for auto-paste & ⌘⇧4";
 
 /* Pickers */
 "emoji.search_placeholder" = "Search emoji...";
@@ -92,7 +92,8 @@
 "settings.section.autopaste" = "Auto-Paste & Permissions";
 "settings.auto_paste" = "Auto-paste on selection";
 "settings.accessibility.granted" = "Accessibility permission active";
-"settings.accessibility.missing" = "Requires Accessibility for fn, auto ⌘V & ⌘⇧4";
+"settings.accessibility.missing" = "Requires Accessibility for auto-paste & ⌘⇧4";
+"settings.accessibility.readd_hint" = "Already enabled after an update? Remove Snipper with '−' in Accessibility and re-add it.";
 "settings.accessibility.open" = "Open Accessibility";
 "settings.accessibility.recheck" = "Recheck";
 

@@ -19,7 +19,7 @@
 "action.pin" = "Fissa";
 "action.unpin" = "Rimuovi fissaggio";
 "action.delete" = "Elimina";
-"action.enable" = "Abilita";
+"action.enable" = "Apri";
 "action.cancel" = "Annulla";
 "action.back" = "Indietro";
 
@@ -43,7 +43,7 @@
 "toast.copied_plain" = "Copiato come testo semplice";
 "toast.copied_value_format" = "Copiato: %@";
 "toast.snip_saved" = "Screenshot salvato negli appunti";
-"accessibility.banner" = "Abilita Accessibilità per fn, incolla auto e ⌘⇧4";
+"accessibility.banner" = "Serve Accessibilità per incolla auto e ⌘⇧4";
 
 /* Picker */
 "emoji.search_placeholder" = "Cerca emoji...";
@@ -92,7 +92,8 @@
 "settings.section.autopaste" = "Incolla automatico e Permessi";
 "settings.auto_paste" = "Incolla automaticamente";
 "settings.accessibility.granted" = "Permesso Accessibilità attivo";
-"settings.accessibility.missing" = "Richiede Accessibilità per fn, ⌘V auto e ⌘⇧4";
+"settings.accessibility.missing" = "Richiede Accessibilità per incolla auto e ⌘⇧4";
+"settings.accessibility.readd_hint" = "Già attiva dopo un aggiornamento? Rimuovi Snipper con '−' in Accessibilità e riaggiungila.";
 "settings.accessibility.open" = "Apri Accessibilità";
 "settings.accessibility.recheck" = "Ricontrolla";
 
