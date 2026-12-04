@@ -14,6 +14,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
     private var hotkeyManager: GlobalHotkeyManager!
     private var eventTapManager: EventTapManager!
     private var updateService: UpdateService!
+    private var launchAtLoginService: LaunchAtLoginService!
     private var panelController: FloatingPanelController!
 
     private var statusItem: NSStatusItem!
@@ -47,6 +48,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         hotkeyManager = GlobalHotkeyManager()
         eventTapManager = EventTapManager()
         updateService = UpdateService()
+        launchAtLoginService = LaunchAtLoginService()
 
         panelController = FloatingPanelController(
             store: store,
@@ -56,6 +58,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
             recents: recents,
             eventTapManager: eventTapManager,
             updateService: updateService,
+            launchAtLoginService: launchAtLoginService,
             onSnipArea: { [weak self] in
                 self?.triggerSnip()
             },

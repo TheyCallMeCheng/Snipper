@@ -49,6 +49,7 @@ struct MainPanelView: View {
     @ObservedObject var recents: RecentPickerStore
     @ObservedObject var eventTapManager: EventTapManager
     @ObservedObject var updateService: UpdateService
+    @ObservedObject var launchAtLoginService: LaunchAtLoginService
     @ObservedObject var viewModel: PanelViewModel
 
     let onPasteItem: (ClipboardItem, Bool) -> Void
@@ -75,6 +76,7 @@ struct MainPanelView: View {
                         settings: settings,
                         eventTapManager: eventTapManager,
                         updateService: updateService,
+                        launchAtLoginService: launchAtLoginService,
                         viewModel: viewModel,
                         onBack: { viewModel.showSettings = false },
                         onShortcutsChanged: onShortcutsChanged,

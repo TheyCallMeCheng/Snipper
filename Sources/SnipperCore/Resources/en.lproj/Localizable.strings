@@ -76,6 +76,9 @@
 "settings.language" = "Language";
 "settings.history_limit" = "History limit";
 "settings.keep_on_restart" = "Keep history on restart";
+"settings.launch_at_login" = "Launch at login";
+"settings.launch_at_login.requires_approval" = "Approve Snipper in System Settings → Login Items";
+"settings.launch_at_login.app_only" = "Available when running from Snipper.app";
 
 "settings.section.screenshots" = "Screenshots";
 "settings.capture_cmd_shift_4" = "Capture ⌘⇧4 to clipboard";

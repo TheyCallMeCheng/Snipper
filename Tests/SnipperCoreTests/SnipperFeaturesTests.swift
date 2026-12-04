@@ -12,7 +12,8 @@ enum SnipperFeaturesTests {
         ("SnipperFeaturesTests.fnTapDetectorWorks", fnTapDetectorWorks),
         ("SnipperFeaturesTests.versionComparisonWorks", versionComparisonWorks),
         ("SnipperFeaturesTests.gitHubReleaseJSONParsing", gitHubReleaseJSONParsing),
-        ("SnipperFeaturesTests.checkUpdatesOnLaunchDefaultsTrue", checkUpdatesOnLaunchDefaultsTrue)
+        ("SnipperFeaturesTests.checkUpdatesOnLaunchDefaultsTrue", checkUpdatesOnLaunchDefaultsTrue),
+        ("SnipperFeaturesTests.launchAtLoginLocalizationAndSafeInit", launchAtLoginLocalizationAndSafeInit)
     ]
 
     static func defaultSettingsUseControlVAndCmdShift4() throws {
@@ -133,5 +134,14 @@ enum SnipperFeaturesTests {
 
         let settings = AppSettings(defaults: defaults)
         try expect(settings.checkUpdatesOnLaunch == true, "checkUpdatesOnLaunch must default to true")
+    }
+
+    static func launchAtLoginLocalizationAndSafeInit() throws {
+        try expect(L10n.string("settings.launch_at_login", language: .english) == "Launch at login", "English launch_at_login mismatch")
+        try expect(L10n.string("settings.launch_at_login", language: .italian) == "Avvia all'accesso", "Italian launch_at_login mismatch")
+
+        let service = LaunchAtLoginService()
+        try expect(!service.isSupportedEnvironment, "Test runner binary should report non-app environment")
+        try expect(!service.isEnabled, "Launch at login should be false outside .app bundle")
     }
 }

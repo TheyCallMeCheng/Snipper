@@ -65,6 +65,7 @@ public final class FloatingPanelController {
     private let recents: RecentPickerStore
     private let eventTapManager: EventTapManager
     private let updateService: UpdateService
+    private let launchAtLoginService: LaunchAtLoginService
     public let viewModel: PanelViewModel
     private let onSnipArea: () -> Void
     private let onShortcutsChanged: () -> Void
@@ -87,6 +88,7 @@ public final class FloatingPanelController {
         recents: RecentPickerStore,
         eventTapManager: EventTapManager,
         updateService: UpdateService,
+        launchAtLoginService: LaunchAtLoginService,
         onSnipArea: @escaping () -> Void,
         onShortcutsChanged: @escaping () -> Void,
         onRecheckAccessibility: @escaping () -> Void
@@ -98,6 +100,7 @@ public final class FloatingPanelController {
         self.recents = recents
         self.eventTapManager = eventTapManager
         self.updateService = updateService
+        self.launchAtLoginService = launchAtLoginService
         self.viewModel = PanelViewModel()
         self.onSnipArea = onSnipArea
         self.onShortcutsChanged = onShortcutsChanged
@@ -119,6 +122,7 @@ public final class FloatingPanelController {
         }
 
         viewModel.refreshAccessibilityStatus()
+        launchAtLoginService.refresh()
         onRecheckAccessibility()
         viewModel.showSettings = openSettings
         viewModel.selectedIndex = 0
@@ -216,6 +220,7 @@ public final class FloatingPanelController {
             recents: recents,
             eventTapManager: eventTapManager,
             updateService: updateService,
+            launchAtLoginService: launchAtLoginService,
             viewModel: viewModel,
             onPasteItem: { [weak self] item, plainTextOnly in
                 self?.pasteItem(item, plainTextOnly: plainTextOnly)

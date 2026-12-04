@@ -6,6 +6,7 @@ struct SettingsView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var eventTapManager: EventTapManager
     @ObservedObject var updateService: UpdateService
+    @ObservedObject var launchAtLoginService: LaunchAtLoginService
     @ObservedObject var viewModel: PanelViewModel
 
     let onBack: () -> Void
@@ -96,6 +97,30 @@ struct SettingsView: View {
                         Toggle(L10n.string("settings.keep_on_restart", language: lang), isOn: $settings.persistUnpinnedOnRestart)
                             .toggleStyle(.switch)
                             .font(.system(size: 12.5, weight: .medium))
+
+                        Divider().opacity(0.4)
+
+                        Toggle(
+                            L10n.string("settings.launch_at_login", language: lang),
+                            isOn: Binding(
+                                get: { launchAtLoginService.isEnabled },
+                                set: { launchAtLoginService.setEnabled($0, language: lang) }
+                            )
+                        )
+                        .toggleStyle(.switch)
+                        .font(.system(size: 12.5, weight: .medium))
+
+                        if launchAtLoginService.requiresApproval {
+                            Button(L10n.string("settings.launch_at_login.requires_approval", language: lang)) {
+                                launchAtLoginService.openLoginItemsSettings()
+                            }
+                            .buttonStyle(.link)
+                            .font(.system(size: 11))
+                        } else if let errorMessage = launchAtLoginService.errorMessage {
+                            Text(errorMessage)
+                                .font(.system(size: 11))
+                                .foregroundStyle(.orange)
+                        }
                     }
 
                     sectionLabel(L10n.string("settings.section.screenshots", language: lang))
