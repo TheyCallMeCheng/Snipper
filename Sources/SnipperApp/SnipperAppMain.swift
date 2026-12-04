@@ -13,6 +13,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
     private var recents: RecentPickerStore!
     private var hotkeyManager: GlobalHotkeyManager!
     private var screenshotInterceptor: ScreenshotShortcutInterceptor!
+    private var updateService: UpdateService!
     private var panelController: FloatingPanelController!
 
     private var statusItem: NSStatusItem!
@@ -21,6 +22,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
     private var toggleRecordingMenuItem: NSMenuItem!
     private var toggleCmdShift4MenuItem: NSMenuItem!
     private var clearUnpinnedMenuItem: NSMenuItem!
+    private var checkUpdatesMenuItem: NSMenuItem!
     private var settingsMenuItem: NSMenuItem!
     private var quitMenuItem: NSMenuItem!
     private var cancellables = Set<AnyCancellable>()
@@ -44,6 +46,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         recents = RecentPickerStore()
         hotkeyManager = GlobalHotkeyManager()
         screenshotInterceptor = ScreenshotShortcutInterceptor()
+        updateService = UpdateService()
 
         panelController = FloatingPanelController(
             store: store,
@@ -52,6 +55,7 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
             pasteService: pasteService,
             recents: recents,
             screenshotInterceptor: screenshotInterceptor,
+            updateService: updateService,
             onSnipArea: { [weak self] in
                 self?.triggerSnip()
             },
@@ -69,6 +73,13 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         registerGlobalHotkeys()
         syncScreenshotInterceptor()
         monitor.start()
+
+        if settings.checkUpdatesOnLaunch {
+            Task { [weak self] in
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+                await self?.updateService.checkForUpdates(silent: true)
+            }
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -129,6 +140,14 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         clearUnpinnedMenuItem.target = self
         menu.addItem(clearUnpinnedMenuItem)
 
+        checkUpdatesMenuItem = NSMenuItem(
+            title: "",
+            action: #selector(handleCheckUpdates),
+            keyEquivalent: ""
+        )
+        checkUpdatesMenuItem.target = self
+        menu.addItem(checkUpdatesMenuItem)
+
         settingsMenuItem = NSMenuItem(
             title: "",
             action: #selector(handleOpenSettings),
@@ -174,6 +193,11 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
         toggleCmdShift4MenuItem?.state = settings.interceptCmdShift4 ? .on : .off
 
         clearUnpinnedMenuItem?.title = L10n.string("menu.clear_unpinned", language: lang)
+        if let release = updateService.availableRelease {
+            checkUpdatesMenuItem?.title = L10n.format("menu.update_available_format", language: lang, release.version)
+        } else {
+            checkUpdatesMenuItem?.title = L10n.string("menu.check_updates", language: lang)
+        }
         settingsMenuItem?.title = L10n.string("menu.settings", language: lang)
         quitMenuItem?.title = L10n.string("menu.quit", language: lang)
     }
@@ -209,6 +233,13 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &cancellables)
 
         settings.$language
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.refreshMenuTitles()
+            }
+            .store(in: &cancellables)
+
+        updateService.$state
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
                 self?.refreshMenuTitles()
@@ -284,6 +315,13 @@ final class SnipperAppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func handleOpenSettings() {
         panelController.show(openSettings: true)
+    }
+
+    @objc private func handleCheckUpdates() {
+        panelController.show(openSettings: true)
+        Task { [weak self] in
+            await self?.updateService.checkForUpdates(silent: false)
+        }
     }
 
     @objc private func handleToggleRecording() {

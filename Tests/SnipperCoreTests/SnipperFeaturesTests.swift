@@ -8,7 +8,10 @@ enum SnipperFeaturesTests {
     static let allTests: [(name: String, run: @MainActor () throws -> Void)] = [
         ("SnipperFeaturesTests.defaultSettingsUseControlVAndCmdShift4", defaultSettingsUseControlVAndCmdShift4),
         ("SnipperFeaturesTests.localizationSupportsEnglishAndItalian", localizationSupportsEnglishAndItalian),
-        ("SnipperFeaturesTests.cmdShift4MatcherIsExact", cmdShift4MatcherIsExact)
+        ("SnipperFeaturesTests.cmdShift4MatcherIsExact", cmdShift4MatcherIsExact),
+        ("SnipperFeaturesTests.versionComparisonWorks", versionComparisonWorks),
+        ("SnipperFeaturesTests.gitHubReleaseJSONParsing", gitHubReleaseJSONParsing),
+        ("SnipperFeaturesTests.checkUpdatesOnLaunchDefaultsTrue", checkUpdatesOnLaunchDefaultsTrue)
     ]
 
     static func defaultSettingsUseControlVAndCmdShift4() throws {
@@ -61,5 +64,51 @@ enum SnipperFeaturesTests {
             !ScreenshotShortcutInterceptor.isCmdShift4(keyCode: keyS, flags: [.maskCommand, .maskShift]),
             "Cmd+Shift+S must not match Cmd+Shift+4"
         )
+    }
+
+    static func versionComparisonWorks() throws {
+        try expect(VersionComparator.normalize("v1.2.3") == "1.2.3", "Should strip leading v")
+        try expect(VersionComparator.isNewer("v1.0.1", than: "1.0.0"), "Patch bump must be newer")
+        try expect(VersionComparator.isNewer("1.1.0", than: "1.0.9"), "Minor bump must be newer")
+        try expect(VersionComparator.isNewer("2.0", than: "1.9.9"), "Major bump must be newer")
+        try expect(!VersionComparator.isNewer("1.0.0", than: "1.0.0"), "Same version must not be newer")
+        try expect(!VersionComparator.isNewer("0.9.9", than: "1.0.0"), "Older version must not be newer")
+    }
+
+    static func gitHubReleaseJSONParsing() throws {
+        let json = """
+        {
+          "tag_name": "v1.2.0",
+          "body": "Bug fixes and improvements.",
+          "html_url": "https://github.com/TheyCallMeCheng/Snipper/releases/tag/v1.2.0",
+          "assets": [
+            {
+              "name": "Snipper-1.2.0-arm64.dmg",
+              "browser_download_url": "https://github.com/TheyCallMeCheng/Snipper/releases/download/v1.2.0/Snipper-1.2.0-arm64.dmg"
+            },
+            {
+              "name": "Snipper-1.2.0-arm64.zip",
+              "browser_download_url": "https://github.com/TheyCallMeCheng/Snipper/releases/download/v1.2.0/Snipper-1.2.0-arm64.zip"
+            }
+          ]
+        }
+        """
+        let release = try UpdateService.parseGitHubReleaseJSON(Data(json.utf8))
+        try expect(release.version == "1.2.0", "Parsed version mismatch")
+        try expect(release.tagName == "v1.2.0", "Parsed tagName mismatch")
+        try expect(release.htmlURL.absoluteString.hasSuffix("/v1.2.0"), "Parsed htmlURL mismatch")
+        try expect(release.zipAssetURL?.lastPathComponent == "Snipper-1.2.0-arm64.zip", "Parsed zip asset mismatch")
+        try expect(release.dmgAssetURL?.lastPathComponent == "Snipper-1.2.0-arm64.dmg", "Parsed dmg asset mismatch")
+    }
+
+    static func checkUpdatesOnLaunchDefaultsTrue() throws {
+        let suiteName = "SnipperFeaturesTests.updates.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer {
+            UserDefaults.standard.removePersistentDomain(forName: suiteName)
+        }
+
+        let settings = AppSettings(defaults: defaults)
+        try expect(settings.checkUpdatesOnLaunch == true, "checkUpdatesOnLaunch must default to true")
     }
 }

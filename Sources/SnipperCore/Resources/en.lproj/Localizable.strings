@@ -62,6 +62,8 @@
 "menu.history_active" = "Clipboard History Active";
 "menu.capture_cmd_shift_4" = "Capture ⌘⇧4 to Clipboard";
 "menu.clear_unpinned" = "Clear Unpinned Items";
+"menu.check_updates" = "Check for Updates...";
+"menu.update_available_format" = "Update Available (v%@)...";
 "menu.settings" = "Settings...";
 "menu.quit" = "Quit Snipper";
 
@@ -91,6 +93,18 @@
 "settings.accessibility.missing" = "Requires Accessibility for auto ⌘V & ⌘⇧4";
 "settings.accessibility.open" = "Open Accessibility";
 "settings.accessibility.recheck" = "Recheck";
+
+"settings.section.updates" = "Updates";
+"settings.current_version_format" = "Version %@";
+"settings.check_updates_on_launch" = "Check automatically on launch";
+"settings.check_now" = "Check for Updates";
+"settings.checking_updates" = "Checking for updates...";
+"settings.up_to_date" = "You're up to date";
+"settings.update_available_format" = "Snipper v%@ is available";
+"settings.install_and_relaunch" = "Install & Relaunch";
+"settings.view_release" = "View Release";
+"settings.downloading_update" = "Downloading update...";
+"settings.installing_update" = "Installing update...";
 
 "settings.clear_everything" = "Clear all history (including pinned)";
 "settings.clear_everything.confirm_title" = "Clear all clipboard history, including pinned items?";

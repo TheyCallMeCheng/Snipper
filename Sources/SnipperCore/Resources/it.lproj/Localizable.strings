@@ -62,6 +62,8 @@
 "menu.history_active" = "Cronologia appunti attiva";
 "menu.capture_cmd_shift_4" = "Cattura ⌘⇧4 negli appunti";
 "menu.clear_unpinned" = "Cancella elementi non fissati";
+"menu.check_updates" = "Controlla aggiornamenti...";
+"menu.update_available_format" = "Aggiornamento disponibile (v%@)...";
 "menu.settings" = "Impostazioni...";
 "menu.quit" = "Esci da Snipper";
 
@@ -91,6 +93,18 @@
 "settings.accessibility.missing" = "Richiede Accessibilità per ⌘V automatico e ⌘⇧4";
 "settings.accessibility.open" = "Apri Accessibilità";
 "settings.accessibility.recheck" = "Ricontrolla";
+
+"settings.section.updates" = "Aggiornamenti";
+"settings.current_version_format" = "Versione %@";
+"settings.check_updates_on_launch" = "Controlla automaticamente all'avvio";
+"settings.check_now" = "Controlla aggiornamenti";
+"settings.checking_updates" = "Controllo aggiornamenti...";
+"settings.up_to_date" = "Sei già aggiornato";
+"settings.update_available_format" = "Snipper v%@ è disponibile";
+"settings.install_and_relaunch" = "Installa e riavvia";
+"settings.view_release" = "Vedi release";
+"settings.downloading_update" = "Download aggiornamento...";
+"settings.installing_update" = "Installazione aggiornamento...";
 
 "settings.clear_everything" = "Cancella tutta la cronologia (inclusi fissati)";
 "settings.clear_everything.confirm_title" = "Cancellare tutta la cronologia, inclusi gli elementi fissati?";

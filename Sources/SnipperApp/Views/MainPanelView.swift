@@ -46,6 +46,7 @@ struct MainPanelView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var recents: RecentPickerStore
     @ObservedObject var screenshotInterceptor: ScreenshotShortcutInterceptor
+    @ObservedObject var updateService: UpdateService
     @ObservedObject var viewModel: PanelViewModel
 
     let onPasteItem: (ClipboardItem, Bool) -> Void
@@ -69,6 +70,7 @@ struct MainPanelView: View {
                         store: store,
                         settings: settings,
                         screenshotInterceptor: screenshotInterceptor,
+                        updateService: updateService,
                         viewModel: viewModel,
                         onBack: { viewModel.showSettings = false },
                         onShortcutsChanged: onShortcutsChanged,
@@ -141,6 +143,14 @@ struct MainPanelView: View {
                             RoundedRectangle(cornerRadius: 7, style: .continuous)
                                 .fill(viewModel.showSettings ? Color.accentColor.opacity(0.14) : Color.clear)
                         )
+                        .overlay(alignment: .topTrailing) {
+                            if updateService.availableRelease != nil {
+                                Circle()
+                                    .fill(Color.accentColor)
+                                    .frame(width: 6, height: 6)
+                                    .offset(x: -4, y: 4)
+                            }
+                        }
                 }
                 .buttonStyle(.plain)
                 .help(L10n.string("action.settings", language: lang))

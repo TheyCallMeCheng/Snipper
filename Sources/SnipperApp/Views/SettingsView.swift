@@ -5,6 +5,7 @@ struct SettingsView: View {
     @ObservedObject var store: ClipboardStore
     @ObservedObject var settings: AppSettings
     @ObservedObject var screenshotInterceptor: ScreenshotShortcutInterceptor
+    @ObservedObject var updateService: UpdateService
     @ObservedObject var viewModel: PanelViewModel
 
     let onBack: () -> Void
@@ -191,6 +192,29 @@ struct SettingsView: View {
                         }
                     }
 
+                    sectionLabel(L10n.string("settings.section.updates", language: lang))
+                    settingCard {
+                        HStack {
+                            Text(L10n.format("settings.current_version_format", language: lang, updateService.currentVersion))
+                                .font(.system(size: 12.5, weight: .medium))
+                            Spacer()
+                            Button(L10n.string("settings.check_now", language: lang)) {
+                                Task {
+                                    await updateService.checkForUpdates(silent: false)
+                                }
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                            .disabled(isUpdateBusy)
+                        }
+
+                        Toggle(L10n.string("settings.check_updates_on_launch", language: lang), isOn: $settings.checkUpdatesOnLaunch)
+                            .toggleStyle(.switch)
+                            .font(.system(size: 12.5, weight: .medium))
+
+                        updateStatusView
+                    }
+
                     settingCard {
                         Button(role: .destructive) {
                             confirmClearAll = true
@@ -221,6 +245,85 @@ struct SettingsView: View {
                 .padding(.horizontal, 12)
                 .padding(.bottom, 14)
             }
+        }
+    }
+
+    private var isUpdateBusy: Bool {
+        switch updateService.state {
+        case .checking, .downloading, .installing:
+            return true
+        default:
+            return false
+        }
+    }
+
+    @ViewBuilder
+    private var updateStatusView: some View {
+        switch updateService.state {
+        case .idle:
+            EmptyView()
+
+        case .checking:
+            HStack(spacing: 6) {
+                ProgressView().controlSize(.small)
+                Text(L10n.string("settings.checking_updates", language: lang))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+
+        case .upToDate:
+            HStack(spacing: 6) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.green)
+                Text(L10n.string("settings.up_to_date", language: lang))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+
+        case .updateAvailable(let release):
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L10n.format("settings.update_available_format", language: lang, release.version))
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+
+                HStack(spacing: 8) {
+                    Button(L10n.string("settings.install_and_relaunch", language: lang)) {
+                        Task {
+                            await updateService.installUpdate(release)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.small)
+
+                    Button(L10n.string("settings.view_release", language: lang)) {
+                        NSWorkspace.shared.open(release.htmlURL)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                }
+            }
+
+        case .downloading:
+            HStack(spacing: 6) {
+                ProgressView().controlSize(.small)
+                Text(L10n.string("settings.downloading_update", language: lang))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+
+        case .installing:
+            HStack(spacing: 6) {
+                ProgressView().controlSize(.small)
+                Text(L10n.string("settings.installing_update", language: lang))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+
+        case .failed(let message):
+            Text(message)
+                .font(.system(size: 11))
+                .foregroundStyle(.orange)
         }
     }
 

@@ -94,6 +94,7 @@ public final class AppSettings: ObservableObject {
         static let persistUnpinnedOnRestart = "snipper.persistUnpinnedOnRestart"
         static let isRecordingPaused = "snipper.isRecordingPaused"
         static let autoPasteEnabled = "snipper.autoPasteEnabled"
+        static let checkUpdatesOnLaunch = "snipper.checkUpdatesOnLaunch"
     }
 
     private let defaults: UserDefaults
@@ -146,6 +147,12 @@ public final class AppSettings: ObservableObject {
         }
     }
 
+    @Published public var checkUpdatesOnLaunch: Bool {
+        didSet {
+            defaults.set(checkUpdatesOnLaunch, forKey: Keys.checkUpdatesOnLaunch)
+        }
+    }
+
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 
@@ -195,6 +202,12 @@ public final class AppSettings: ObservableObject {
             self.autoPasteEnabled = defaults.bool(forKey: Keys.autoPasteEnabled)
         } else {
             self.autoPasteEnabled = true
+        }
+
+        if defaults.object(forKey: Keys.checkUpdatesOnLaunch) != nil {
+            self.checkUpdatesOnLaunch = defaults.bool(forKey: Keys.checkUpdatesOnLaunch)
+        } else {
+            self.checkUpdatesOnLaunch = true
         }
     }
 }
