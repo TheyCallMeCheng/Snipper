@@ -12,6 +12,10 @@
   Built with SwiftUI &amp; AppKit • Zero third-party dependencies • Menu bar app
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" width="720" alt="Snipper Launch Demo" />
+</p>
+
 ---
 
 ## Features
